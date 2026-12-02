@@ -9,15 +9,13 @@ Critical Invariant:
   strictly guarantee exit code 0 under all error conditions.
 """
 
-import os
-import shutil
 import stat
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Optional
 
-from .filters import filter_file_paths, is_ignored_path
+from .filters import filter_file_paths
 from .graph import GraphView
 from .ledger import DEFAULT_DATA_DIR, Ledger
 from .views import FTS5View, VectorView

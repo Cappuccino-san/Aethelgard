@@ -1,6 +1,5 @@
 """Subsystem Layer 2 & 3: Immutable SQLite WAL Ledger & BLAKE3 + Ed25519 Provenance Chain."""
 
-import os
 import sqlite3
 import time
 import uuid
@@ -18,6 +17,18 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 from .airlock import scrub_payload
 from .canonical import canonicalize_json
 from .config import DEFAULT_DATA_DIR, DEFAULT_KEY_PATH, load_settings
+
+__all__ = [
+    "DEFAULT_DATA_DIR",
+    "DEFAULT_KEY_PATH",
+    "GENESIS_HASH",
+    "Ledger",
+    "compute_merkle_hash",
+    "load_or_create_signing_key",
+    "commit_decision",
+    "log_execution_artifact",
+    "verify_provenance",
+]
 
 GENESIS_HASH = "0" * 64
 

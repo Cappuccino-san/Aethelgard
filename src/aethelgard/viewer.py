@@ -13,7 +13,6 @@ import http.server
 import json
 import sqlite3
 import sys
-import time
 import urllib.parse
 import webbrowser
 from datetime import datetime, timezone

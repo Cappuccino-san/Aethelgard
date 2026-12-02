@@ -5,7 +5,6 @@ and manages background cognitive capture for Project Aethelgard.
 """
 
 import argparse
-import os
 import signal
 import sys
 import time

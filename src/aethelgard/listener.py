@@ -16,7 +16,7 @@ from watchdog.observers import Observer
 
 from .filters import is_ignored_path
 from .graph import GraphView
-from .ledger import DEFAULT_DATA_DIR, Ledger
+from .ledger import Ledger
 from .views import FTS5View, VectorView
 
 MAX_SNIPPET_BYTES = 2048

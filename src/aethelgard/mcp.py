@@ -13,7 +13,6 @@ Exposes the 5 canonical MCP tools defined in Specification Section 06:
   5. verify_provenance(start_seq?, end_seq?)
 """
 
-import os
 import sys
 from pathlib import Path
 from typing import Any, Callable, Optional

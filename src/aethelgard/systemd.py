@@ -4,8 +4,6 @@ Generates, installs, and manages `~/.config/systemd/user/aethelgard.service`
 for persistent zero-friction passive capture.
 """
 
-import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
