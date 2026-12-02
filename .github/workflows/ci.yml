@@ -75,3 +75,41 @@ jobs:
           uv run --no-sync aethelgard-mcp --help
           uv run --no-sync aethelgard-daemon --help
           uv run --no-sync aethelgard-hook --help
+
+  docker-smoke:
+    name: Docker Compose Offline Smoke Test
+    runs-on: ubuntu-latest
+    needs: [python-engine]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose Config & Build Image
+        run: |
+          docker compose config -q
+          docker compose build
+
+      - name: Launch Container & Verify Healthcheck + Non-Root User
+        run: |
+          docker compose up -d
+          for i in $(seq 1 30); do
+            status=$(docker inspect --format='{{.State.Health.Status}}' aethelgard-engine 2>/dev/null || echo "starting")
+            if [ "$status" = "healthy" ]; then
+              echo "aethelgard-engine is healthy!"
+              break
+            fi
+            if [ "$i" -eq 30 ]; then
+              echo "Timed out waiting for aethelgard-engine (last status: $status)"
+              docker compose logs
+              exit 1
+            fi
+            sleep 2
+          done
+          uid=$(docker exec aethelgard-engine id -u)
+          echo "Container UID: $uid"
+          test "$uid" != "0"
+          docker exec aethelgard-engine twin verify
+
+      - name: Tear Down Docker Compose Stack
+        if: always()
+        run: docker compose down -v
