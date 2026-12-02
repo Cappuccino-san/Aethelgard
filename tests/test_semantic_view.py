@@ -10,7 +10,6 @@ from aethelgard.embeddings import (
     EMBEDDING_DIM,
     OllamaEmbeddingClient,
     generate_mock_embedding,
-    get_embedding,
 )
 from aethelgard.ledger import Ledger, commit_decision, verify_provenance
 from aethelgard.views import (

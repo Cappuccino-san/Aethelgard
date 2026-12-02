@@ -18,6 +18,8 @@ from typing import Callable, Optional
 
 from blake3 import blake3
 
+from .config import load_settings
+
 DEFAULT_OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 DEFAULT_MODEL = "nomic-embed-text"
 EMBEDDING_DIM = 768
@@ -60,7 +62,10 @@ class OllamaEmbeddingClient:
         timeout: float = 0.5,
         cooldown_seconds: float = 10.0,
     ) -> None:
-        self.host = (host or DEFAULT_OLLAMA_HOST).rstrip("/")
+        if host is not None:
+            self.host = host.rstrip("/")
+        else:
+            self.host = load_settings().ollama_host
         self.model = model
         self.timeout = timeout
         self.cooldown_seconds = cooldown_seconds
@@ -69,7 +74,7 @@ class OllamaEmbeddingClient:
 
     def is_available(self) -> bool:
         """Check if Ollama server is reachable and responsive."""
-        if os.environ.get("AETHELGARD_FORCE_MOCK_EMBEDDINGS") in ("1", "true", "TRUE"):
+        if load_settings().aethelgard_force_mock_embeddings:
             return False
 
         now = time.time()

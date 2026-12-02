@@ -1,12 +1,8 @@
 """Unit and integration tests for Phase 4: Passive Daemon, Watchdog Listener, and Git Hooks."""
 
-import gc
 import json
-import sqlite3
 import subprocess
 from pathlib import Path
-
-import pytest
 
 from aethelgard.filters import filter_file_paths, is_ignored_path
 from aethelgard.git_hook import (

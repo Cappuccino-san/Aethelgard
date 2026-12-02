@@ -13,7 +13,6 @@ import http.server
 import json
 import sqlite3
 import sys
-import time
 import urllib.parse
 import webbrowser
 from datetime import datetime, timezone
@@ -1037,13 +1036,13 @@ def render_search_page(
                 filtered_hits = [
                     h
                     for h in filtered_hits
-                    if signed_map.get(h.get("seq"), False) is True
+                    if (seq_val := h.get("seq")) is not None and signed_map.get(int(seq_val), False) is True
                 ]
             elif curr_signed in ("no", "false", "0"):
                 filtered_hits = [
                     h
                     for h in filtered_hits
-                    if signed_map.get(h.get("seq"), False) is False
+                    if (seq_val := h.get("seq")) is None or signed_map.get(int(seq_val), False) is False
                 ]
 
             if filtered_hits:
@@ -1359,7 +1358,6 @@ def render_event_detail_page(
 
     related = get_related_events(db_path, event, graph_path=graph_path)
 
-    ev_id = event["event_id"]
     ev_type = event["event_type"]
     title = event["title"]
     dt = event["datetime"]
@@ -2065,13 +2063,13 @@ class ViewerHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
                 filtered = [
                     h
                     for h in filtered
-                    if signed_map.get(h.get("seq"), False) is True
+                    if (seq_val := h.get("seq")) is not None and signed_map.get(int(seq_val), False) is True
                 ]
             elif s in ("no", "false", "0"):
                 filtered = [
                     h
                     for h in filtered
-                    if signed_map.get(h.get("seq"), False) is False
+                    if (seq_val := h.get("seq")) is None or signed_map.get(int(seq_val), False) is False
                 ]
 
             self.send_json(filtered)
@@ -2214,7 +2212,7 @@ def run_viewer(
     print(" Project Aethelgard - Local Read-Only Web Viewer")
     print(f" Loopback Address:  {url}")
     print(f" Database:          {target_db}")
-    print(f" Network Scope:     Strictly bound to 127.0.0.1 (No external access)")
+    print(" Network Scope:     Strictly bound to 127.0.0.1 (No external access)")
     print("=" * 64)
     print("Press Ctrl+C to stop.\n")
 

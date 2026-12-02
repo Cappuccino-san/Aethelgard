@@ -1,0 +1,50 @@
+services:
+  aethelgard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: aethelgard-engine
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AETHELGARD_DB: ${AETHELGARD_DB:-/var/lib/aethelgard/data/ledger.db}
+      AETHELGARD_KEY_PATH: ${AETHELGARD_KEY_PATH:-/var/lib/aethelgard/keys/ed25519.pem}
+      AETHELGARD_SIGNING_KEY: ${AETHELGARD_SIGNING_KEY:-}
+      AETHELGARD_FORCE_MOCK_EMBEDDINGS: ${AETHELGARD_FORCE_MOCK_EMBEDDINGS:-true}
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://127.0.0.1:11434}
+    volumes:
+      - aethelgard_data:/var/lib/aethelgard/data
+      - aethelgard_keys:/var/lib/aethelgard/keys
+    healthcheck:
+      test: ["CMD", "twin", "verify"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - aethelgard-net
+
+  ollama:
+    image: ollama/ollama:0.5.7
+    container_name: aethelgard-ollama
+    profiles:
+      - ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+    networks:
+      - aethelgard-net
+
+volumes:
+  aethelgard_data:
+  aethelgard_keys:
+  ollama_models:
+
+networks:
+  aethelgard-net:
+    driver: bridge

@@ -1,0 +1,15 @@
+title = "Project Aethelgard Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic Privacy Airlock scrubber test fixtures in tests/test_aethelgard.py"
+paths = [
+  '''tests/test_aethelgard\.py''',
+]
+regexes = [
+  '''AKIAIOSFODNN7EXAMPLE''',
+  '''sk-proj1234567890abcdefABCDEF''',
+  '''dGhpcyBpcyBhIHRlc3Qgc2VjcmV0IHRva2VuIDEyMzQ1Njc4OTA=''',
+]

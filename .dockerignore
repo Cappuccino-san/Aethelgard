@@ -1,0 +1,45 @@
+# Version control & CI metadata
+.git
+.gitignore
+.github
+.pre-commit-config.yaml
+.gitleaks.toml
+.gitleaksignore
+.agents
+
+# Environment files & secrets (NEVER bake into image layers)
+.env
+.env.*
+
+# Python virtual environments, caches & test artifacts
+.venv
+venv
+node_modules
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+tests
+
+# Local ledger databases, views & cryptographic keys
+ledger.db
+*.db
+*.db-wal
+*.db-shm
+graph.kuzu
+graph.kuzu*
+*.kuzu
+*.pem
+*.key
+signing_key*
+
+# Packaging outputs & local docs/PDFs
+dist
+build
+*.egg-info
+*.pdf

@@ -5,8 +5,9 @@ import json
 import sys
 from pathlib import Path
 
+from .config import ConfigurationError, load_settings
 from .graph import GraphView, commit_decision
-from .ledger import DEFAULT_DATA_DIR, Ledger, load_or_create_signing_key
+from .ledger import Ledger, load_or_create_signing_key
 from .views import FTS5View, VectorView, rebuild_views
 
 
@@ -15,8 +16,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--db",
         type=Path,
-        default=DEFAULT_DATA_DIR / "ledger.db",
-        help="Path to ledger.db",
+        default=None,
+        help="Path to ledger.db (defaults to AETHELGARD_DB or ~/.local/share/aethelgard/ledger.db)",
     )
     parser.add_argument(
         "--key",
@@ -96,11 +97,20 @@ def main(argv: list[str] | None = None) -> int:
     viewer_p.add_argument("--no-browser", action="store_true", help="Do not open web browser automatically")
 
     args = parser.parse_args(argv)
-    signing_key = load_or_create_signing_key(args.key)
-    ledger = Ledger(db_path=args.db, signing_key=signing_key)
-    view = FTS5View(db_path=args.db)
-    vec_view = VectorView(db_path=args.db)
-    graph_view = GraphView(db_path=args.db)
+    try:
+        settings = load_settings()
+    except ConfigurationError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    db_path = args.db if args.db is not None else settings.resolved_db_path
+    key_path = args.key if args.key is not None else settings.resolved_key_path
+
+    signing_key = load_or_create_signing_key(key_path)
+    ledger = Ledger(db_path=db_path, signing_key=signing_key)
+    view = FTS5View(db_path=db_path)
+    vec_view = VectorView(db_path=db_path)
+    graph_view = GraphView(db_path=db_path)
 
     if args.command == "commit":
         event = commit_decision(
@@ -126,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "rebuild-views":
-        count = rebuild_views(args.db)
+        count = rebuild_views(db_path)
         print(json.dumps({"rebuilt_events": count}))
         return 0
 
@@ -138,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "search":
         from .ranker import HybridRRFRanker
 
-        ranker = HybridRRFRanker(db_path=args.db)
+        ranker = HybridRRFRanker(db_path=db_path)
         results = ranker.search(
             query=args.query,
             limit=args.limit,
@@ -152,14 +162,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.command in ("mcp", "serve"):
         from .mcp import run_stdio
 
-        run_stdio(db_path=args.db, graph_path=args.graph, signing_key=signing_key)
+        run_stdio(db_path=db_path, graph_path=args.graph, signing_key=signing_key)
         return 0
 
     if args.command == "hook":
         from .git_hook import capture_git_commit, install_post_commit_hook
 
         if args.hook_command == "post-commit":
-            capture_git_commit(repo_path=args.repo, db_path=args.db, ledger=ledger)
+            capture_git_commit(repo_path=args.repo, db_path=db_path, ledger=ledger)
             return 0
         if args.hook_command == "install":
             installed_path = install_post_commit_hook(
@@ -178,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
             watch_targets = args.watch_paths or [Path.cwd()]
             run_daemon(
                 watch_paths=watch_targets,
-                db_path=args.db,
+                db_path=db_path,
                 debounce_seconds=args.debounce,
                 ledger=ledger,
             )
@@ -198,7 +208,7 @@ def main(argv: list[str] | None = None) -> int:
         run_viewer(
             host=args.host,
             port=args.port,
-            db_path=args.db,
+            db_path=db_path,
             open_browser=not args.no_browser,
         )
         return 0
