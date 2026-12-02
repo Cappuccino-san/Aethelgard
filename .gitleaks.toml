@@ -11,4 +11,5 @@ paths = [
 regexes = [
   '''AKIAIOSFODNN7EXAMPLE''',
   '''sk-proj1234567890abcdefABCDEF''',
+  '''dGhpcyBpcyBhIHRlc3Qgc2VjcmV0IHRva2VuIDEyMzQ1Njc4OTA=''',
 ]

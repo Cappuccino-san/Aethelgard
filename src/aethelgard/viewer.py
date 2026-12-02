@@ -1358,7 +1358,6 @@ def render_event_detail_page(
 
     related = get_related_events(db_path, event, graph_path=graph_path)
 
-    ev_id = event["event_id"]
     ev_type = event["event_type"]
     title = event["title"]
     dt = event["datetime"]
@@ -2213,7 +2212,7 @@ def run_viewer(
     print(" Project Aethelgard - Local Read-Only Web Viewer")
     print(f" Loopback Address:  {url}")
     print(f" Database:          {target_db}")
-    print(f" Network Scope:     Strictly bound to 127.0.0.1 (No external access)")
+    print(" Network Scope:     Strictly bound to 127.0.0.1 (No external access)")
     print("=" * 64)
     print("Press Ctrl+C to stop.\n")
 
