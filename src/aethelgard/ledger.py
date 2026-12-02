@@ -17,9 +17,8 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 
 from .airlock import scrub_payload
 from .canonical import canonicalize_json
+from .config import DEFAULT_DATA_DIR, DEFAULT_KEY_PATH, load_settings
 
-DEFAULT_DATA_DIR = Path.home() / ".local" / "share" / "aethelgard"
-DEFAULT_KEY_PATH = DEFAULT_DATA_DIR / "ed25519.pem"
 GENESIS_HASH = "0" * 64
 
 
@@ -33,12 +32,9 @@ def load_or_create_signing_key(
     """
     if key_path is not None:
         target_path = Path(key_path)
-    elif "AETHELGARD_KEY_PATH" in os.environ:
-        target_path = Path(os.environ["AETHELGARD_KEY_PATH"])
-    elif "AETHELGARD_SIGNING_KEY" in os.environ:
-        target_path = Path(os.environ["AETHELGARD_SIGNING_KEY"])
     else:
-        target_path = DEFAULT_KEY_PATH
+        settings = load_settings()
+        target_path = settings.resolved_key_path
 
     if target_path.exists():
         pem_bytes = target_path.read_bytes()

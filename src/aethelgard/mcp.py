@@ -20,9 +20,10 @@ from typing import Any, Callable, Optional
 
 from mcp.server.fastmcp import FastMCP
 
+from .config import ConfigurationError, load_settings
 from .graph import GraphView, close_kuzu_db
 from .graph import commit_decision as graph_commit_decision
-from .ledger import DEFAULT_DATA_DIR, Ledger, load_or_create_signing_key
+from .ledger import Ledger, load_or_create_signing_key
 from .ledger import log_execution_artifact as ledger_log_artifact
 from .ranker import HybridRRFRanker
 from .views import FTS5View, VectorView
@@ -46,18 +47,19 @@ def create_mcp_server(
         server_name: Name of the FastMCP server instance (default: 'aethelgard').
         key_path: Optional Path to persistent Ed25519 signing key.
     """
+    settings = load_settings()
     resolved_db_path: Path | str
     if db_path is not None:
         resolved_db_path = Path(db_path) if str(db_path) != ":memory:" else db_path
-    elif "AETHELGARD_DB" in os.environ:
-        resolved_db_path = Path(os.environ["AETHELGARD_DB"])
     else:
-        resolved_db_path = DEFAULT_DATA_DIR / "ledger.db"
+        resolved_db_path = settings.resolved_db_path
 
     # Load persistent signing key if not explicitly passed
     resolved_signing_key = signing_key
     if resolved_signing_key is None and str(resolved_db_path) != ":memory:":
-        resolved_signing_key = load_or_create_signing_key(key_path)
+        resolved_signing_key = load_or_create_signing_key(
+            key_path if key_path is not None else settings.resolved_key_path
+        )
 
     # Initialize subsystems
     ledger = Ledger(db_path=resolved_db_path, signing_key=resolved_signing_key)
@@ -282,6 +284,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     )
 
     args = parser.parse_args(argv)
+    try:
+        load_settings()
+    except ConfigurationError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
     run_stdio(db_path=args.db, graph_path=args.graph, key_path=args.key)
     return 0
 

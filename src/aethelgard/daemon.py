@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 from typing import Any, Optional
 
+from .config import ConfigurationError, load_settings
 from .listener import PassiveFSListener
 from .systemd import get_systemd_unit_content, install_systemd_unit
 
@@ -85,12 +86,17 @@ def main(argv: Optional[list[str]] = None) -> int:
     )
 
     args = parser.parse_args(argv)
+    try:
+        settings = load_settings()
+    except ConfigurationError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
 
     if args.command == "start":
         watch_targets = args.watch_paths or [Path.cwd()]
         run_daemon(
             watch_paths=watch_targets,
-            db_path=args.db,
+            db_path=args.db if args.db is not None else settings.resolved_db_path,
             debounce_seconds=args.debounce,
         )
         return 0

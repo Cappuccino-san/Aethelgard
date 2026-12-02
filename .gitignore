@@ -2,11 +2,21 @@
 .venv/
 venv/
 
-# Python cache & pytest artifacts
+# Environment variables & local secrets (preserve tracked template)
+.env
+.env.*
+!.env.example
+
+# Python cache, linting, coverage & pytest artifacts
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Aethelgard local ledger databases and disposable views
 ledger.db
@@ -26,4 +36,3 @@ build/
 *.pem
 *.key
 signing_key*
-
