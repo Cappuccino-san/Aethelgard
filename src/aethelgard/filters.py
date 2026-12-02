@@ -6,6 +6,7 @@ Filters out:
   3. Build artifacts, bytecode, temporary files, and runtime caches.
 """
 
+from collections.abc import Sequence
 from pathlib import Path
 
 # Exact filenames of dependency lockfiles
@@ -147,7 +148,7 @@ def is_ignored_path(path: str | Path) -> bool:
     return False
 
 
-def filter_file_paths(paths: list[str | Path]) -> list[str]:
+def filter_file_paths(paths: Sequence[str | Path]) -> list[str]:
     """Filter a list of file paths, removing lockfiles, .git internals, and build artifacts.
 
     Returns a clean list of string paths.

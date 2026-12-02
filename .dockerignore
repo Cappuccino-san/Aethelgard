@@ -4,6 +4,7 @@
 .github
 .pre-commit-config.yaml
 .gitleaks.toml
+.gitleaksignore
 .agents
 
 # Environment files & secrets (NEVER bake into image layers)

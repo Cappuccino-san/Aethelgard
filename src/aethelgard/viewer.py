@@ -1036,13 +1036,13 @@ def render_search_page(
                 filtered_hits = [
                     h
                     for h in filtered_hits
-                    if signed_map.get(h.get("seq"), False) is True
+                    if (seq_val := h.get("seq")) is not None and signed_map.get(int(seq_val), False) is True
                 ]
             elif curr_signed in ("no", "false", "0"):
                 filtered_hits = [
                     h
                     for h in filtered_hits
-                    if signed_map.get(h.get("seq"), False) is False
+                    if (seq_val := h.get("seq")) is None or signed_map.get(int(seq_val), False) is False
                 ]
 
             if filtered_hits:
@@ -2063,13 +2063,13 @@ class ViewerHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
                 filtered = [
                     h
                     for h in filtered
-                    if signed_map.get(h.get("seq"), False) is True
+                    if (seq_val := h.get("seq")) is not None and signed_map.get(int(seq_val), False) is True
                 ]
             elif s in ("no", "false", "0"):
                 filtered = [
                     h
                     for h in filtered
-                    if signed_map.get(h.get("seq"), False) is False
+                    if (seq_val := h.get("seq")) is None or signed_map.get(int(seq_val), False) is False
                 ]
 
             self.send_json(filtered)

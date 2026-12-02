@@ -31,7 +31,7 @@ jobs:
           "$HOME/.local/bin/gitleaks" version
 
       - name: Run Gitleaks Full-History Secret Scan
-        run: gitleaks detect --source . --log-opts="--all" --redact --verbose
+        run: gitleaks detect --source . --config .gitleaks.toml --log-opts="--all" --redact --verbose
 
   python-engine:
     name: Python Engine, Lint, Typecheck & Tests
