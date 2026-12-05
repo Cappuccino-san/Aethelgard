@@ -11,7 +11,7 @@ dependencies = [
     "kuzu>=0.11.0",
     "mcp>=1.2.0,<2",
     "pydantic-settings>=2.0.0",
-    "watchdog>=6.0.0",
+    "watchdog>=7.1.1",
 ]
 
 [project.scripts]
