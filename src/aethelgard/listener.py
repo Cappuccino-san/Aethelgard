@@ -16,7 +16,7 @@ from watchdog.observers import Observer
 
 from .filters import is_ignored_path
 from .graph import GraphView
-from .ledger import DEFAULT_DATA_DIR, Ledger
+from .ledger import Ledger
 from .views import FTS5View, VectorView
 
 MAX_SNIPPET_BYTES = 2048
@@ -69,7 +69,7 @@ class PassiveFSListener:
         self._running = False
         self._stop_event = threading.Event()
         self._debounce_thread: Optional[threading.Thread] = None
-        self._observer: Optional[Observer] = None
+        self._observer: Optional[Any] = None
 
     def queue_event(self, file_path: str, event_type: str) -> None:
         """Enqueue an event with a refreshed timestamp for debouncing."""

@@ -39,7 +39,9 @@ def _utf16_sort_key(key: str) -> bytes:
 
 def _encode_number(value: int | float) -> str:
     """RFC 8785 Section 3.2.2.3 IEEE 754 number serialization."""
-    if isinstance(value, int) and not isinstance(value, bool):
+    if isinstance(value, bool):
+        raise TypeError("Booleans are not numeric values in RFC 8785")
+    if isinstance(value, int):
         return str(value)
     if math.isnan(value) or math.isinf(value):
         raise ValueError("RFC 8785 does not permit NaN or Infinity in canonical JSON")

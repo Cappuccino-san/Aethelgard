@@ -2,6 +2,7 @@
 
 from .airlock import scrub_payload, shannon_entropy
 from .canonical import canonicalize_json
+from .config import AethelgardSettings, ConfigurationError, load_settings
 from .embeddings import generate_mock_embedding, get_embedding
 from .graph import GraphView, close_kuzu_db, commit_decision, get_kuzu_db
 from .ledger import (
@@ -43,6 +44,9 @@ from .views import (
 )
 
 __all__ = [
+    "AethelgardSettings",
+    "ConfigurationError",
+    "load_settings",
     "GENESIS_HASH",
     "DEFAULT_KEY_PATH",
     "load_or_create_signing_key",

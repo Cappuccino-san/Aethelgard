@@ -72,7 +72,7 @@ class GraphView:
         else:
             self.graph_path = Path(db_path).parent / "graph.kuzu"
 
-    def _get_connection(self) -> kuzu.Connection:
+    def _get_connection(self) -> Any:
         db = get_kuzu_db(self.graph_path)
         return kuzu.Connection(db)
 

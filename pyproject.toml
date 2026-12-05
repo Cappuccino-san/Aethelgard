@@ -10,6 +10,7 @@ dependencies = [
     "sqlite-vec>=0.1.9",
     "kuzu>=0.11.0",
     "mcp>=1.2.0,<2",
+    "pydantic-settings>=2.0.0",
     "watchdog>=6.0.0",
 ]
 
@@ -31,3 +32,17 @@ pythonpath = ["src"]
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = false
