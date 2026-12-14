@@ -6,7 +6,7 @@
 # ------------------------------------------------------------------------------
 # Stage 1: Dependency & Package Builder
 # ------------------------------------------------------------------------------
-FROM python:3.11-slim-bookworm AS builder
+FROM python:3.15-slim-bookworm AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.6.14 /uv /usr/local/bin/uv
 
@@ -25,7 +25,7 @@ RUN uv sync --no-dev --no-editable
 # ------------------------------------------------------------------------------
 # Stage 2: Minimal Non-Root Production Runtime
 # ------------------------------------------------------------------------------
-FROM python:3.11-slim-bookworm AS runtime
+FROM python:3.15-slim-bookworm AS runtime
 
 RUN groupadd --gid 10001 aethelgard \
     && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin aethelgard \
