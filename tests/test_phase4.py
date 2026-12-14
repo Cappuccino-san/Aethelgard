@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+import time
 from pathlib import Path
 
 from aethelgard.filters import filter_file_paths, is_ignored_path
@@ -231,8 +232,14 @@ def test_watchdog_passive_filesystem_listener(tmp_path: Path) -> None:
         dist_dir.mkdir()
         (dist_dir / "output.js").write_text("bundled code", encoding="utf-8")
 
-        # Flush pending events
-        events = listener.flush()
+        # Flush pending events (wait briefly for watchdog observer thread on CI runners)
+        events: list[dict] = []
+        deadline = time.monotonic() + 2.0
+        while time.monotonic() < deadline:
+            events.extend(listener.flush())
+            if events:
+                break
+            time.sleep(0.05)
 
     assert len(events) >= 1
     file_paths = [json.loads(e["payload"])["file_path"] for e in events]

@@ -206,6 +206,9 @@ class PassiveFSListener:
             if root.exists():
                 self._observer.schedule(handler, str(root), recursive=self.recursive)
         self._observer.start()
+        deadline = time.monotonic() + 1.0
+        while not self._observer.is_alive() and time.monotonic() < deadline:
+            time.sleep(0.005)
 
     def stop(self) -> None:
         """Stop the watchdog observer and flush remaining events."""
