@@ -1,0 +1,30 @@
+name: Feature Request
+description: Propose a new feature or enhancement for Project Aethelgard
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an improvement or new capability for Project Aethelgard.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem does this feature solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired behavior, CLI/MCP interface, or architecture.
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Invariants Alignment
+      options:
+        - label: Preserves local-first offline operation and Privacy Airlock scrubbing
+        - label: Preserves BLAKE3 Merkle chaining and Ed25519 signature verification

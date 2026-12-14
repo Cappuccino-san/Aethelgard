@@ -1,12 +1,12 @@
 # Project Aethelgard: Sovereign Cognitive Twin & Cryptographic Provenance Engine
 
-[![CI/CD Pipeline](https://github.com/Cappuccino-san/Aethelgard/actions/workflows/ci.yml/badge.svg)](https://github.com/Cappuccino-san/Aethelgard/actions/workflows/ci.yml)
+[![CI](https://github.com/Cappuccino-san/Aethelgard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Cappuccino-san/Aethelgard/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Cappuccino-san/Aethelgard)](https://github.com/Cappuccino-san/Aethelgard/releases)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Provenance: BLAKE3 + Ed25519](https://img.shields.io/badge/Provenance-BLAKE3_%2B_Ed25519-0A3A60.svg)](#system-architecture)
-[![SQLite WAL + sqlite-vec](https://img.shields.io/badge/SQLite-WAL_%2B_sqlite--vec-003B57.svg?logo=sqlite&logoColor=white)](#system-architecture)
-[![MCP: FastMCP stdio](https://img.shields.io/badge/MCP-FastMCP_stdio-6B4FBB.svg)](#quick-mcp-integration)
-[![Docker: Non-Root Multi-Stage](https://img.shields.io/badge/Docker-Multi--Stage_Non--Root-2496ED.svg?logo=docker&logoColor=white)](#docker-quickstart)
+[![SQLite WAL + FTS5](https://img.shields.io/badge/SQLite-WAL_%2B_FTS5_%2B_sqlite--vec-003B57.svg?logo=sqlite&logoColor=white)](#system-architecture)
+[![MCP: FastMCP stdio](https://img.shields.io/badge/MCP-FastMCP_stdio-6B4FBB.svg)](#3-quick-mcp-integration)
 
 **Project Aethelgard** (`v1.0.0`) is a local-first, offline-capable cognitive provenance engine and Model Context Protocol (MCP) memory layer. Foundation models commoditize and rotate; your engineering context—the architectural decisions you made, the alternatives you rejected, the commits you shipped, and the execution outcomes you verified—compounds.
 
@@ -285,3 +285,19 @@ Project Aethelgard is open-source software governed by the following repository 
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): Contributor Covenant v2.1.
 - [Issue Templates](.github/ISSUE_TEMPLATE/): Structured [bug report](.github/ISSUE_TEMPLATE/bug_report.md) and [feature request](.github/ISSUE_TEMPLATE/feature_request.md) templates.
 - [Pull Request Template](.github/pull_request_template.md): Cryptographic invariants and CI verification checklist.
+
+---
+
+## Latest Release Highlights (`v0.1.0`)
+
+- **Tamper-Evident Provenance Ledger**: SQLite WAL event log with BLAKE3 Merkle chaining, RFC 8785 canonical JSON, and persistent Ed25519 signatures.
+- **Privacy Airlock**: Ingress secret scrubbing (`scrub_payload()`) before persistence.
+- **3-Way Hybrid RRF Retrieval**: Disposable materialized views across SQLite FTS5, `sqlite-vec`, and KùzuDB, rebuildable via `twin rebuild-views`.
+- **FastMCP stdio Server**: Exposes `recall_context`, `commit_decision`, `trace_entity_history`, `log_execution_artifact`, and `verify_provenance`.
+- **Deterministic Offline Suite**: 50-test `pytest` suite passing offline with `AETHELGARD_FORCE_MOCK_EMBEDDINGS=true`.
+
+## Roadmap
+
+- [ ] Enable `main` branch protection rules requiring passing `CI/CD Pipeline` status checks and PR reviews.
+- [ ] Add automated release artifact signing and SBOM generation in GitHub Actions.
+- [ ] Expand KùzuDB graph traversal queries for multi-hop architectural decision lineage.
